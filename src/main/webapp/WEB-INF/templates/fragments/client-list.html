@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <body class="bg-body-secondary">
+        <div th:fragment="client-list" class="container p-2">
+            <div class="container">
+                <div class="text-left mb-3">
+                    <a th:href="@{/create-client}" class="btn btn-primary btn-sm m-2">
+                        <i class="bi bi-plus-lg"></i>&nbsp;Add Client</a><br>
+                </div>
+                <div class="bg-white p-3">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">First Name</th>
+                                <th scope="col">Last Name</th>
+                                <th scope="col">Location</th>
+                                <th scope="col">Instagram Nickname</th>
+                                <th scope="col">Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody th:each="client:${clients}">
+                            <tr>
+                                <td th:text="${client.id}"></td>
+                                <td th:text="${client.firstName}"></td>
+                                <td th:text="${client.lastName}"></td>
+                                <td th:text="${client.location}"></td>
+                                <td th:text="${client.nickInstagram}"></td>
+                                <td th:text="${client.phone}"></td>
+                                <td>
+                                    <a class="btn dtn-warning btn-sm"
+                                       th:href="@{/update-client/{id}(id=${client.id})}"
+                                       role="button">Update</a>
+                                    &nbsp;
+                                    <a class="btn btn-danger btn-sm"
+                                       th:href="@{/delete-client/{id}(id=${client.id})}"
+                                       role="button">Delete</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="font-weight-bold fs-3 text-center bg-white" th:text="${clientsInfo}"></p>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
